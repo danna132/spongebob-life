@@ -3,7 +3,7 @@ services:
     name: bikini-bottom
     runtime: static
     buildCommand: ""
-    staticPublishPath: ./
+    staticPublishPath: ./bikini-bottom-repo
     pullRequestPreviewsEnabled: false
     headers:
       - path: /*
