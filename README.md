@@ -1,2 +1,2 @@
 # spongebob-life
-This is a motivative game, which is about spongebob's daily life.
+This is a simulation game about SpongeBob's daily life.
