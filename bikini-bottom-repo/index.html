@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>比奇堡的一天 · A Day in Bikini Bottom</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍍</text></svg>">
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <div id="dayLabel">比奇堡 · 星期一</div>
+      <div id="clock">07:00</div>
+    </div>
+
+    <div id="questPanel">
+      <div class="q-title">今天的一天</div>
+      <div id="questText">从床上起来</div>
+      <div class="q-bar"><div id="questBar"></div></div>
+      <div id="questNext"></div>
+    </div>
+
+    <div id="compass">
+      <div id="compassArrow">▲</div>
+      <div id="compassText"></div>
+    </div>
+
+    <div id="prompt" class="hidden"><span class="key">E</span><span id="promptText"></span></div>
+
+    <div id="dialogue" class="hidden">
+      <div id="dlgName">海绵宝宝</div>
+      <div id="dlgText"></div>
+      <div id="dlgHint">E / 空格 继续</div>
+    </div>
+
+    <div id="minigame" class="hidden">
+      <div class="mg-title">煎蟹肉饼</div>
+      <div id="mgTrack"><div id="mgZone"></div><div id="mgMarker"></div></div>
+      <div class="mg-row"><span id="mgCount">0 / 6</span><span class="mg-key">空格 翻面</span></div>
+      <div id="mgTip">指针停在绿色区域时按空格，越快越准</div>
+    </div>
+
+    <div id="hintBar">WASD 移动 · Shift 奔跑 · 拖动鼠标 转视角 · 滚轮 缩放 · E 互动</div>
+  </div>
+
+  <div id="fade"></div>
+
+  <div id="titleScreen">
+    <div class="title-card">
+      <div class="title-small">A DAY IN</div>
+      <h1>比奇堡的一天</h1>
+      <p class="subtitle">醒来，和小蜗说早安，去蟹堡王上班，然后回家。<br/>在他的菠萝屋里自由探索吧。</p>
+      <button id="startBtn">开始新的一天</button>
+      <div class="controls">
+        <span><b>WASD</b> 移动</span>
+        <span><b>Shift</b> 奔跑</span>
+        <span><b>鼠标拖动</b> 视角</span>
+        <span><b>E</b> 互动</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="endScreen" class="hidden">
+    <div class="end-card">
+      <h1>今天结束了</h1>
+      <div id="endStats"></div>
+      <button id="restartBtn">再来一天</button>
+    </div>
+  </div>
+
+  <div id="errorOverlay"></div>
+</div>
+
+<script type="importmap">
+{ "imports": { "three": "./lib/three.module.js" } }
+</script>
+<script type="module" src="./src/main.js"></script>
+<script>
+  window.addEventListener('error', function (e) {
+    var o = document.getElementById('errorOverlay');
+    o.style.display = 'block';
+    o.textContent = 'Error: ' + (e.message || e.error) + '\n' + (e.filename || '') + ':' + (e.lineno || '');
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var o = document.getElementById('errorOverlay');
+    o.style.display = 'block';
+    o.textContent = 'Promise: ' + ((e.reason && e.reason.stack) || e.reason);
+  });
+</script>
+</body>
+</html>
